@@ -1,0 +1,20 @@
+DIFFSNAP PRO — INSTALLATION GUIDE
+
+STEP 1 — Download and unzip diffsnap-pro.zip
+
+STEP 2 — Open Chrome and go to:
+chrome://extensions
+
+STEP 3 — Turn on Developer Mode
+(toggle in top right corner)
+
+STEP 4 — Click "Load Unpacked"
+Select the unzipped diffsnap folder
+
+STEP 5 — Click the DiffSnap icon in your toolbar
+
+STEP 6 — Go to Settings → Enter your license key → Click Activate
+
+You're ready. Enjoy DiffSnap Pro.
+
+Questions? Contact: [copyrighttscreates@gmail.com]

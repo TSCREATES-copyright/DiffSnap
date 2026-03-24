@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DiffSnap</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"></script>
+  <script
+    src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"
+    onload="window.__diffsnapJsPdfLoaded=true;"
+    onerror="window.__diffsnapJsPdfLoaded=false;"
+  ></script>
+</head>
+<body data-theme="dark">
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>DiffSnap</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="historyBtn" class="ghost-btn" type="button">History</button>
+        <button id="exportBtn" class="ghost-btn" type="button">Export</button>
+        <button id="settingsBtn" class="ghost-btn" type="button">⚙️</button>
+      </div>
+    </header>
+
+    <main class="main-layout">
+      <section class="compare-inputs">
+        <div class="pane">
+          <label for="textA" class="pane-title">Version 1</label>
+          <div id="metaA" class="file-meta">No file loaded</div>
+          <textarea id="textA" placeholder="Paste or upload version 1..."></textarea>
+          <div class="pane-actions">
+            <button id="uploadABtn" class="upload-btn" type="button">📁 Upload File</button>
+            <input id="fileA" type="file" hidden>
+          </div>
+        </div>
+        <div class="pane">
+          <label for="textB" class="pane-title">Version 2</label>
+          <div id="metaB" class="file-meta">No file loaded</div>
+          <textarea id="textB" placeholder="Paste or upload version 2..."></textarea>
+          <div class="pane-actions">
+            <button id="uploadBBtn" class="upload-btn" type="button">📁 Upload File</button>
+            <input id="fileB" type="file" hidden>
+          </div>
+        </div>
+      </section>
+
+      <div class="compare-row">
+        <button id="compareBtn" class="compare-btn" type="button">COMPARE →</button>
+      </div>
+
+      <section id="results" class="results hidden">
+        <div class="result-head">
+          <div id="summaryBar" class="summary-bar"></div>
+          <div class="result-controls">
+            <span id="typeBadge" class="content-type-badge">Type: prose</span>
+            <div class="view-toggle">
+              <button id="sideViewBtn" class="toggle-btn active" type="button">Side by Side</button>
+              <button id="unifiedViewBtn" class="toggle-btn" type="button">Unified View</button>
+            </div>
+          </div>
+        </div>
+        <div id="diffOutput" class="diff-output"></div>
+      </section>
+    </main>
+
+    <aside id="historyPanel" class="panel panel-right">
+      <div class="panel-head">
+        <h2>History</h2>
+        <button id="closeHistoryBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <input id="historySearch" class="search-input" type="text" placeholder="Search history...">
+      <div id="historyList" class="history-list"></div>
+      <div id="historyEmpty" class="empty-state hidden">
+        <div class="empty-illustration"></div>
+        <p>No comparisons yet</p>
+      </div>
+    </aside>
+
+    <aside id="exportPanel" class="panel panel-right">
+      <div class="panel-head">
+        <h2>Export</h2>
+        <button id="closeExportBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div id="exportPreview" class="export-preview"></div>
+      <button id="downloadPdfBtn" class="primary-btn" type="button">Download PDF</button>
+      <div id="exportLock" class="lock-overlay hidden">
+        <div class="lock-card">
+          <h3>Pro Feature</h3>
+          <p>Upgrade to unlock PDF export.</p>
+
+          <a id="upgradeFromExport" href="https://tinyurl.com/DiffSnap-Pro" target="_blank" rel="noopener">Upgrade Now</a>
+
+        </div>
+      </div>
+    </aside>
+
+    <aside id="settingsPanel" class="panel panel-right">
+      <div class="panel-head">
+        <h2>Settings</h2>
+        <button id="closeSettingsBtn" class="icon-btn" type="button">✕</button>
+      </div>
+      <div class="settings-block">
+        <label class="setting-label" for="themeToggle">Theme</label>
+        <button id="themeToggle" class="ghost-btn" type="button">Toggle Theme</button>
+      </div>
+      <div class="settings-block">
+        <label class="setting-label" for="licenseInput">License Key</label>
+        <input id="licenseInput" class="search-input" type="text" placeholder="DIFF-XXXX-XXXX-XXXX">
+        <button id="activateBtn" class="primary-btn" type="button">Activate</button>
+        <p id="licenseStatus" class="muted"></p>
+      </div>
+      <div class="settings-block">
+        <span class="setting-label">Plan Status</span>
+        <div id="planBadge" class="plan-badge">Free</div>
+      </div>
+      <div class="settings-block">
+
+        <a id="buyLicenseBtn" class="primary-link" href="https://tinyurl.com/DiffSnap-Pro" target="_blank" rel="noopener">Buy License</a>
+
+      </div>
+    </aside>
+  </div>
+
+  <script src="license-manager.js"></script>
+  <script src="history-manager.js"></script>
+  <script src="diff-engine.js"></script>
+  <script src="file-parser.js"></script>
+  <script src="export-manager.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
